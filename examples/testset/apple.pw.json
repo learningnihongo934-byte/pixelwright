@@ -1,0 +1,12 @@
+{
+ "name": "apple",
+ "size": 16,
+ "palette": "endesga-32",
+ "outline": "selective",
+ "materials": {"red":{"ramp":["#3e2731","#a22633","#e43b44","#f6757a"]},"leaf":{"color":"#63c74d"},"stem":{"color":"#733e39"}},
+ "shapes": [
+  {"m":"red","path":"M8 4.5 C6 3 2.5 3.5 2.5 7.5 C2.5 11.5 5 14.5 8 13.5 C11 14.5 13.5 11.5 13.5 7.5 C13.5 3.5 10 3 8 4.5 Z"},
+  {"m":"stem","line":[[8,5],[8.5,2]],"w":1},
+  {"m":"leaf","ellipse":[10.5,2.5,2,1],"rot":-25}
+ ]
+}

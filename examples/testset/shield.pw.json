@@ -1,0 +1,12 @@
+{
+ "name": "shield",
+ "size": 16,
+ "palette": "endesga-32",
+ "outline": "selective",
+ "materials": {"rim":{"color":"#c0cbdc","shine":true},"face":{"color":"#124e89","bias":0.3},"emblem":{"color":"#feae34"}},
+ "shapes": [
+  {"m":"rim","path":"M2 2.5 L14 2.5 L14 7.5 C14 11 11 13.5 8 15 C5 13.5 2 11 2 7.5 Z"},
+  {"m":"face","path":"M3.25 3.75 L12.75 3.75 L12.75 7.5 C12.75 10.25 10.5 12.25 8 13.5 C5.5 12.25 3.25 10.25 3.25 7.5 Z","form":"cyl"},
+  {"m":"emblem","path":"M8 5 L9 7.5 L11.5 7.5 L9.5 9 L10.25 11.5 L8 10 L5.75 11.5 L6.5 9 L4.5 7.5 L7 7.5 Z","form":"flat"}
+ ]
+}

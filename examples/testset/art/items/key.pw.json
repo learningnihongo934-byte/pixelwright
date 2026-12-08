@@ -1,0 +1,73 @@
+{
+ "name": "key",
+ "size": 16,
+ "palette": "endesga-32",
+ "outline": "selective",
+ "materials": {
+  "gold": {
+   "color": "#feae34",
+   "shine": true
+  }
+ },
+ "shapes": [
+  {
+   "m": "gold",
+   "circle": [
+    5,
+    5,
+    3.25
+   ]
+  },
+  {
+   "erase": true,
+   "circle": [
+    5,
+    5,
+    1.3
+   ]
+  },
+  {
+   "m": "gold",
+   "line": [
+    [
+     7,
+     7
+    ],
+    [
+     13.5,
+     13.5
+    ]
+   ],
+   "w": 1.6,
+   "form": "cyl"
+  },
+  {
+   "m": "gold",
+   "line": [
+    [
+     11,
+     11
+    ],
+    [
+     9.5,
+     12.5
+    ]
+   ],
+   "w": 1.2
+  },
+  {
+   "m": "gold",
+   "line": [
+    [
+     12.75,
+     12.75
+    ],
+    [
+     11.25,
+     14.25
+    ]
+   ],
+   "w": 1.2
+  }
+ ]
+}

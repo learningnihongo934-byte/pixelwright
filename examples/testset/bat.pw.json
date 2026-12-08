@@ -1,0 +1,20 @@
+{
+ "name": "bat",
+ "size": 32,
+ "rig": "flyer",
+ "palette": "endesga-32",
+ "outline": "selective",
+ "materials": {"fur":{"ramp":["#262b44","#68386c","#b55088","#f6757a"]},"wing":{"ramp":["#181425","#3e2731","#68386c","#b55088"],"bias":-0.1},"eye":{"color":"#fee761","flat":true,"tone":2},"fang":{"color":"#ffffff","flat":true,"tone":3}},
+ "parts": {"wingL":{"pivot":[12,15]},"wingR":{"pivot":[20,15]},"body":{"pivot":[16,16]}},
+ "shapes": [
+  {"m":"wing","path":"M12 14 C8 9 3 9 1 12 L3 13 L2 17 L5 16 L6 20 L9 17 L12 19 Z","part":"wingL"},
+  {"m":"wing","path":"M20 14 C24 9 29 9 31 12 L29 13 L30 17 L27 16 L26 20 L23 17 L20 19 Z","part":"wingR"},
+  {"m":"fur","poly":[[11.5,12],[12.5,6],[15,11]],"part":"body"},
+  {"m":"fur","poly":[[20.5,12],[19.5,6],[17,11]],"part":"body"},
+  {"m":"fur","ellipse":[16,16,5.5,5.5],"part":"body"},
+  {"m":"eye","rect":[13,14,2,2],"part":"body"},
+  {"m":"eye","rect":[17,14,2,2],"part":"body"},
+  {"m":"fang","rect":[14,19,1,1.5],"part":"body"},
+  {"m":"fang","rect":[17,19,1,1.5],"part":"body"}
+ ]
+}

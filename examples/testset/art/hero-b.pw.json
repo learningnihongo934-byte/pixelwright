@@ -1,0 +1,350 @@
+{
+ "name": "hero-b",
+ "size": 32,
+ "view": "down",
+ "rig": "biped",
+ "materials": {
+  "hood": {
+   "color": "#68386c"
+  },
+  "skin": {
+   "color": "#e8b796"
+  },
+  "leather": {
+   "color": "#c28569"
+  },
+  "pants": {
+   "color": "#3a4466"
+  },
+  "boot": {
+   "color": "#3e2731"
+  },
+  "hair": {
+   "color": "#c0cbdc"
+  },
+  "wood": {
+   "color": "#b86f50"
+  },
+  "string": {
+   "color": "#ead4aa",
+   "flat": true,
+   "tone": 2
+  },
+  "eye": {
+   "color": "#181425",
+   "flat": true,
+   "tone": 0
+  },
+  "shine": {
+   "color": "#ffffff",
+   "flat": true,
+   "tone": 3
+  },
+  "strap": {
+   "color": "#3e2731"
+  },
+  "scarf": {
+   "color": "#feae34"
+  }
+ },
+ "parts": {
+  "body": {
+   "pivot": [
+    16,
+    25
+   ]
+  },
+  "head": {
+   "parent": "body",
+   "pivot": [
+    16,
+    18
+   ]
+  },
+  "cape": {
+   "parent": "body",
+   "pivot": [
+    16,
+    17
+   ]
+  },
+  "armL": {
+   "parent": "body",
+   "pivot": [
+    10.5,
+    19
+   ]
+  },
+  "armR": {
+   "parent": "body",
+   "pivot": [
+    21.5,
+    19
+   ]
+  },
+  "weapon": {
+   "parent": "armL",
+   "pivot": [
+    9,
+    25
+   ]
+  },
+  "legL": {
+   "pivot": [
+    13.5,
+    25
+   ]
+  },
+  "legR": {
+   "pivot": [
+    18.5,
+    25
+   ]
+  }
+ },
+ "shapes": [
+  {
+   "m": "hood",
+   "path": "M10 17 C7 21 6 26 7 30 L25 30 C26 26 25 21 22 17 Z",
+   "part": "cape",
+   "z": -2,
+   "bias": -0.05,
+   "blob": 1
+  },
+  {
+   "m": "pants",
+   "rect": [
+    12,
+    24.5,
+    3.5,
+    4
+   ],
+   "part": "legL",
+   "form": "cyl"
+  },
+  {
+   "m": "pants",
+   "rect": [
+    16.5,
+    24.5,
+    3.5,
+    4
+   ],
+   "part": "legR",
+   "form": "cyl"
+  },
+  {
+   "m": "boot",
+   "rect": [
+    11.5,
+    27.5,
+    4.5,
+    3.5
+   ],
+   "r": 1,
+   "part": "legL"
+  },
+  {
+   "m": "boot",
+   "rect": [
+    16,
+    27.5,
+    4.5,
+    3.5
+   ],
+   "r": 1,
+   "part": "legR"
+  },
+  {
+   "m": "leather",
+   "rect": [
+    11,
+    17,
+    10,
+    8.5
+   ],
+   "r": 2,
+   "form": "cyl",
+   "part": "body"
+  },
+  {
+   "m": "strap",
+   "line": [
+    [
+     11.5,
+     17.5
+    ],
+    [
+     20.5,
+     24.5
+    ]
+   ],
+   "w": 1.6,
+   "part": "body",
+   "seam": false
+  },
+  {
+   "m": "strap",
+   "rect": [
+    11,
+    23.3,
+    10,
+    1.6
+   ],
+   "form": "cyl",
+   "part": "body",
+   "seam": false
+  },
+  {
+   "m": "hood",
+   "line": [
+    [
+     21.5,
+     19
+    ],
+    [
+     22.5,
+     23.5
+    ]
+   ],
+   "w": 3,
+   "part": "armR",
+   "bias": 0.1
+  },
+  {
+   "m": "skin",
+   "circle": [
+    22.5,
+    25,
+    1.6
+   ],
+   "part": "armR"
+  },
+  {
+   "m": "scarf",
+   "path": "M10.5 15.8 C13 17.6 19 17.6 21.5 15.8 L21.5 18.8 C19 20.3 13 20.3 10.5 18.8 Z",
+   "part": "body",
+   "z": 0
+  },
+  {
+   "m": "scarf",
+   "path": "M18 18.5 L21 18.5 L21.5 23 L19.5 22 L18.5 23.5 Z",
+   "part": "body"
+  },
+  {
+   "m": "skin",
+   "circle": [
+    16,
+    11.5,
+    6.6
+   ],
+   "part": "head",
+   "form": "soft",
+   "bias": 0.18
+  },
+  {
+   "m": "hair",
+   "path": "M10 12 C11 8 13.5 7 16 7 C18.5 7 21 8 22 12 L20 10.5 L18 11.5 L16 9.8 L14 11.5 L12 10.5 Z",
+   "part": "head"
+  },
+  {
+   "m": "hood",
+   "path": "M8 17.5 C7.5 10 9.5 3 16 2.2 C19.5 2 22.5 3.5 24 6.5 C25 9 24.6 13 24 17.5 L21.6 17 C22 13 21.8 9.5 20 8 C18.5 6.8 13.5 6.8 12 8 C10.2 9.5 10 13 10.4 17 Z",
+   "part": "head",
+   "blob": 1,
+   "bias": 0.22
+  },
+  {
+   "m": "hood",
+   "path": "M22.5 4.5 C25 4 27.5 6 28 9 C26.5 7.8 25 7.6 23.8 8 Z",
+   "part": "head",
+   "blob": 1,
+   "bias": 0.22
+  },
+  {
+   "m": "eye",
+   "rect": [
+    12.5,
+    12.5,
+    2,
+    2.6
+   ],
+   "part": "head"
+  },
+  {
+   "m": "eye",
+   "rect": [
+    17.5,
+    12.5,
+    2,
+    2.6
+   ],
+   "part": "head"
+  },
+  {
+   "m": "shine",
+   "rect": [
+    12.5,
+    12.5,
+    1,
+    1
+   ],
+   "part": "head"
+  },
+  {
+   "m": "shine",
+   "rect": [
+    17.5,
+    12.5,
+    1,
+    1
+   ],
+   "part": "head"
+  },
+  {
+   "m": "hood",
+   "line": [
+    [
+     10.5,
+     19
+    ],
+    [
+     9.5,
+     23.5
+    ]
+   ],
+   "w": 3,
+   "part": "armL"
+  },
+  {
+   "m": "skin",
+   "circle": [
+    9.5,
+    25,
+    1.6
+   ],
+   "part": "armL"
+  },
+  {
+   "m": "wood",
+   "path": "M8 12 C4.5 16 4.5 30 8 31 L8.8 30 C6 28 6 17 8.8 13 Z",
+   "part": "weapon",
+   "z": 1
+  },
+  {
+   "m": "string",
+   "line": [
+    [
+     8.5,
+     12.5
+    ],
+    [
+     8.5,
+     30.5
+    ]
+   ],
+   "part": "weapon",
+   "z": 1
+  }
+ ]
+}

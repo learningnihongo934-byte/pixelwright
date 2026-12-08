@@ -1,0 +1,21 @@
+{
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "actions": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 5
+    },
+    "walk": {
+      "row": 1,
+      "frames": 4,
+      "fps": 8
+    },
+    "hurt": {
+      "row": 2,
+      "frames": 2,
+      "fps": 8
+    }
+  }
+}

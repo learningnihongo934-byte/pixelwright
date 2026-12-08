@@ -1,0 +1,94 @@
+{
+ "name": "chest",
+ "size": 16,
+ "palette": "endesga-32",
+ "outline": "selective",
+ "materials": {
+  "wood": {
+   "color": "#b86f50",
+   "texture": {
+    "name": "planks",
+    "w": 4,
+    "h": 40
+   }
+  },
+  "band": {
+   "color": "#5a6988",
+   "shine": true
+  },
+  "lock": {
+   "color": "#feae34"
+  }
+ },
+ "shapes": [
+  {
+   "m": "wood",
+   "rect": [
+    2,
+    7.5,
+    12,
+    6.5
+   ],
+   "form": "box"
+  },
+  {
+   "m": "wood",
+   "path": "M2 7.5 L2 5 C2 3 4 2.5 8 2.5 C12 2.5 14 3 14 5 L14 7.5 Z",
+   "form": "cylh"
+  },
+  {
+   "m": "band",
+   "rect": [
+    2,
+    7,
+    12,
+    1.25
+   ],
+   "form": "flat",
+   "seam": false
+  },
+  {
+   "m": "band",
+   "rect": [
+    3.5,
+    2.5,
+    1.25,
+    11.5
+   ],
+   "form": "flat",
+   "seam": false
+  },
+  {
+   "m": "band",
+   "rect": [
+    11.25,
+    2.5,
+    1.25,
+    11.5
+   ],
+   "form": "flat",
+   "seam": false
+  },
+  {
+   "m": "lock",
+   "rect": [
+    6.75,
+    6.5,
+    2.5,
+    3
+   ],
+   "r": 0.5
+  },
+  {
+   "m": "band",
+   "rect": [
+    7.75,
+    7.75,
+    0.5,
+    1
+   ],
+   "flat": true,
+   "tone": 0
+  }
+ ]
+}

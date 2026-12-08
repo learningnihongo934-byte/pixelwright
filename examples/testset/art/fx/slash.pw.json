@@ -1,0 +1,29 @@
+{
+ "name": "fx-slash",
+ "size": 32,
+ "palette": "endesga-32",
+ "materials": {
+  "core": {
+   "color": "#ffffff",
+   "flat": true,
+   "tone": 3
+  },
+  "glow": {
+   "color": "#2ce8f5",
+   "flat": true,
+   "tone": 2
+  }
+ },
+ "shapes": [
+  {
+   "m": "glow",
+   "path": "M4 26 C10 10 20 4 30 4 C22 8 13 16 8 28 Z"
+  },
+  {
+   "m": "core",
+   "path": "M6 25 C12 12 20 7 28 5 C21 9 14 16 9 26 Z"
+  }
+ ],
+ "outline": "none",
+ "cleanup": false
+}

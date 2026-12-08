@@ -1,0 +1,21 @@
+{
+  "tile": 16,
+  "layout": "dual-grid",
+  "note": "tile index = corner bits: 1 top-left, 2 top-right, 4 bottom-left, 8 bottom-right are the upper terrain. Rows 0-3 hold indices 0-15 (x = index & 3, y = index >> 2). Rows below: extra fills, upper then lower.",
+  "upperFills": 3,
+  "lowerFills": 3,
+  "ramps": {
+    "upper": [
+      "#265c42",
+      "#3e8948",
+      "#63c74d",
+      "#fee761"
+    ],
+    "lower": [
+      "#262b44",
+      "#124e89",
+      "#0099db",
+      "#2ce8f5"
+    ]
+  }
+}

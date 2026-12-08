@@ -1,0 +1,9 @@
+{
+  // Pixelwright showcase: static assets only, served from site/ (./build.sh deploy)
+  "name": "pixelwright",
+  "compatibility_date": "2025-10-01",
+  "assets": { "directory": "site" },
+  // pixelwright.rennko.tech/* is more specific than Rennko Cloud's *.rennko.tech/* route, so this host stays here
+  "routes": [{ "pattern": "pixelwright.rennko.tech", "custom_domain": true }, { "pattern": "pixelwright.rennko.tech/*", "zone_name": "rennko.tech" }],
+  "workers_dev": true
+}

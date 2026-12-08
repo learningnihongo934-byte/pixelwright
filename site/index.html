@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelwright: pixel art drawn in passes</title>
+<meta name="description" content="A Claude Code plugin that makes Claude draw pixel art the way pixel artists work: silhouette, colour, light, finish, reviewed on a gridded sheet after every pass.">
+<link rel="icon" href="img/slime.png">
+<style>
+  :root { --paper: #f2efe6; --ink: #262b44; --soft: #5a6988; --rule: #d8d2c2; --accent: #be4a2f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px 24px 40px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.5px; }
+  h2 { font-size: 22px; margin: 64px 0 6px; }
+  p { margin: 0 0 14px; max-width: 640px; }
+  .sub { color: var(--soft); font-size: 19px; }
+  img.px, canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+  .row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; margin: 22px 0 8px; }
+  .row figure { margin: 0; text-align: center; }
+  figcaption { font-size: 13px; color: var(--soft); margin-top: 6px; }
+  .rule { border-top: 1px solid var(--rule); margin-top: 64px; }
+  pre { background: #e9e4d6; border: 1px solid var(--rule); padding: 14px 16px; overflow-x: auto; font: 13.5px/1.5 ui-monospace, Menlo, monospace; }
+  code { font: 14px ui-monospace, Menlo, monospace; background: #e9e4d6; padding: 1px 5px; }
+  .passes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 640px; margin-top: 18px; }
+  .passes div { text-align: center; }
+  .stage { background: #6d9a5b; display: inline-flex; gap: 18px; padding: 18px 22px; align-items: flex-end; }
+  .stage.dark { background: #3b3a45; }
+  ol { padding-left: 20px; max-width: 680px; } li { margin-bottom: 6px; }
+  .actions button { font: inherit; font-size: 14px; background: none; border: 1px solid var(--ink); color: var(--ink); padding: 3px 10px; margin: 0 6px 6px 0; cursor: pointer; }
+  .actions button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  footer { color: var(--soft); font-size: 14px; margin-top: 72px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pixelwright</h1>
+  <p class="sub">A Claude Code plugin that makes Claude draw pixel art the way a pixel artist does, in passes it can actually see.</p>
+  <div class="row">
+    <figure><img class="px" src="img/hero-a.png" width="128" height="128" alt="Knight with plumed helmet, round red shield and sword"></figure>
+    <figure><img class="px" src="img/hero-b.png" width="128" height="128" alt="Ranger in a plum hood with a bow and ochre scarf"></figure>
+    <figure><img class="px" src="img/hero-c.png" width="128" height="128" alt="Mage in a starred blue hat holding a crystal staff"></figure>
+    <figure><img class="px" src="img/slime.png" width="128" height="128" alt="Blue slime"></figure>
+    <figure><img class="px" src="img/bat.png" width="128" height="128" alt="Purple bat"></figure>
+    <figure><img class="px" src="img/ghost.png" width="128" height="128" alt="Ghost"></figure>
+  </div>
+  <p style="font-size:14px;color:var(--soft)">Everything on this page was drawn by Claude with Pixelwright, 32x32 and 16x16, Endesga 32 palette.</p>
+
+  <h2>Why it exists</h2>
+  <p>Ask a language model for a sprite and it writes a script that places pixels one by one. It can't see what it's drawing, so you get lumpy silhouettes, flat colour, muddy shading and stray pixels.</p>
+  <p>Pixelwright splits the job the way an artist does. Claude describes the sprite as shapes and materials. The engine handles the mechanical part: clean rasterising, hue-shifted colour ramps from the palette, form lighting from one light, cast shadows and selective outlines. After every pass Claude gets a review sheet: a zoomed grid with coordinates, the passes, values, problem pixels, and the sprite at 1x, 2x and 4x on three backgrounds. Then it fixes one thing and renders again.</p>
+
+  <h2>Four passes</h2>
+  <div class="passes">
+    <div><canvas data-pass="0" width="32" height="32" style="width:128px;height:128px"></canvas><figcaption>Silhouette</figcaption></div>
+    <div><canvas data-pass="1" width="32" height="32" style="width:128px;height:128px"></canvas><figcaption>Flat colour</figcaption></div>
+    <div><canvas data-pass="2" width="32" height="32" style="width:128px;height:128px"></canvas><figcaption>Light and shadow</figcaption></div>
+    <div><canvas data-pass="3" width="32" height="32" style="width:128px;height:128px"></canvas><figcaption>Outline and finish</figcaption></div>
+  </div>
+
+  <h2>Animated from the same spec</h2>
+  <p>Sprites are built from named parts, so idle, walk, attack, hurt and death come from moving the parts. Each frame is lit from scratch, so the light never slides around.</p>
+  <div class="actions" id="actions"></div>
+  <div class="stage" id="stage">
+    <canvas id="anim-hero" width="32" height="32" style="width:128px;height:128px"></canvas>
+    <canvas id="anim-slime" width="32" height="32" style="width:128px;height:128px"></canvas>
+    <canvas id="anim-bat" width="32" height="32" style="width:128px;height:128px"></canvas>
+  </div>
+
+  <h2>Items at 16 pixels</h2>
+  <div class="row" id="items"></div>
+
+  <h2>Effects</h2>
+  <div class="stage dark" id="fx"></div>
+
+  <h2>Terrain that tiles itself</h2>
+  <p>Dual-grid auto-tile sets: 16 tiles per terrain pair, with fill variants. The edge is one continuous field across tiles, so neighbouring tiles always meet cleanly.</p>
+  <div class="row">
+    <figure><img class="px" src="img/tiles-grass-dirt.png" width="256" alt="Grass and dirt tileset"><figcaption>grass over dirt</figcaption></figure>
+    <figure><img class="px" src="img/tiles-grass-water.png" width="256" alt="Grass and water tileset with a raised bank"><figcaption>raised grass over water</figcaption></figure>
+  </div>
+
+  <h2>How Claude uses it</h2>
+  <ol>
+    <li>Checks the craft library for sprites you picked before, and studies references for a new subject.</li>
+    <li>Starts from a recipe (characters, monsters, items, effects, UI) or its own shapes, SVG paths or pixel rows.</li>
+    <li>Renders, looks at the sheet, fixes one layer per pass: silhouette, then proportion, then light, then details. Up to six passes.</li>
+    <li>Draws two or three different finalists and shows them side by side. You pick; your pick and your reason go into the library.</li>
+  </ol>
+  <p>A hook watches game projects: if a sprite PNG appears that Pixelwright didn't draw, Claude is told to redraw it properly.</p>
+  <pre>{ "name": "slime", "size": 32,
+  "materials": { "goo": { "color": "#0099db" }, "eye": { "color": "#181425", "flat": true } },
+  "shapes": [
+    { "m": "goo", "path": "M3 29 C3 19 8 9 16 9 C24 9 29 19 29 29 Z" },
+    { "m": "eye", "rect": [11, 16, 2.5, 4] }, { "m": "eye", "rect": [18.5, 16, 2.5, 4] } ] }</pre>
+
+  <h2>Install</h2>
+  <pre>git clone https://github.com/learningnihongo934-byte/pixelwright ~/Pixelwright
+cd ~/Pixelwright &amp;&amp; ./build.sh install</pre>
+  <p>Needs Node 22+ and Claude Code. No npm dependencies. Then ask Claude for a sprite, or run <code>/pixelwright a 32px frost wolf</code>.</p>
+
+  <div class="rule"></div>
+  <footer>Made by Virat Reddy Kaukuntla</footer>
+</main>
+<script>
+const load = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = src; });
+
+// passes strip: four 32px frames in one image, 6px apart
+load('img/passes.png').then((img) => {
+  document.querySelectorAll('canvas[data-pass]').forEach((c) => {
+    const k = +c.dataset.pass, g = c.getContext('2d');
+    g.drawImage(img, k * 38, 0, 32, 32, 0, 0, 32, 32);
+  });
+});
+
+for (const k of ['sword', 'potion', 'shield', 'key', 'coin', 'gem', 'chest', 'heart', 'staff', 'apple']) {
+  const f = document.createElement('figure');
+  f.innerHTML = `<img class="px" src="img/item-${k}.png" width="64" height="64" alt="${k}"><figcaption>${k}</figcaption>`;
+  document.getElementById('items').append(f);
+}
+for (const k of ['slash', 'burst', 'fireball', 'sparkle']) {
+  const i = document.createElement('img'); i.className = 'px'; i.src = `img/fx-${k}.png`; i.width = 128; i.height = 128; i.alt = k;
+  document.getElementById('fx').append(i);
+}
+
+// sprite sheet players: one row per action
+const players = {};
+async function player(id, name) {
+  const [img, meta] = await Promise.all([load(`img/${name}.png`), fetch(`img/${name}.json`).then((r) => r.json())]);
+  players[id] = { img, meta, g: document.getElementById(id).getContext('2d') };
+}
+let action = 'walk', frame = 0;
+Promise.all([player('anim-hero', 'hero-a-sheet'), player('anim-slime', 'slime-sheet'), player('anim-bat', 'bat-sheet')]).then(() => {
+  const bar = document.getElementById('actions');
+  for (const a of ['idle', 'walk', 'attack', 'hurt', 'death']) {
+    const b = document.createElement('button'); b.textContent = a; b.setAttribute('aria-pressed', a === action);
+    b.onclick = () => { action = a; frame = 0; bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); };
+    bar.append(b);
+  }
+  let last = 0;
+  const tick = (t) => {
+    if (t - last > 125) {
+      last = t; frame++;
+      for (const p of Object.values(players)) {
+        const act = p.meta.actions[action] || p.meta.actions.idle;
+        const f = frame % act.frames, W = p.meta.frameWidth, H = p.meta.frameHeight;
+        p.g.clearRect(0, 0, W, H);
+        p.g.drawImage(p.img, f * W, act.row * H, W, H, 0, 0, W, H);
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});
+</script>
+</body>
+</html>

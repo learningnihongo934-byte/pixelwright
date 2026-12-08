@@ -1,0 +1,55 @@
+{
+ "name": "staff",
+ "size": 16,
+ "palette": "endesga-32",
+ "outline": "selective",
+ "materials": {
+  "wood": {
+   "color": "#b86f50"
+  },
+  "orb": {
+   "color": "#2ce8f5"
+  },
+  "band": {
+   "color": "#feae34"
+  }
+ },
+ "shapes": [
+  {
+   "m": "wood",
+   "line": [
+    [
+     3,
+     14
+    ],
+    [
+     11,
+     6
+    ]
+   ],
+   "w": 1.2
+  },
+  {
+   "m": "band",
+   "line": [
+    [
+     10,
+     7
+    ],
+    [
+     11,
+     6
+    ]
+   ],
+   "w": 1.7
+  },
+  {
+   "m": "orb",
+   "circle": [
+    12.25,
+    4,
+    2.5
+   ]
+  }
+ ]
+}

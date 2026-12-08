@@ -1,0 +1,430 @@
+{
+ "name": "hero-a",
+ "size": 32,
+ "view": "down",
+ "rig": "biped",
+ "materials": {
+  "steel": {
+   "color": "#8b9bb4",
+   "shine": true,
+   "bias": -0.08
+  },
+  "skin": {
+   "color": "#e8b796"
+  },
+  "tabard": {
+   "color": "#124e89"
+  },
+  "gold": {
+   "color": "#feae34"
+  },
+  "plume": {
+   "color": "#e43b44"
+  },
+  "leather": {
+   "color": "#733e39"
+  },
+  "eye": {
+   "color": "#181425",
+   "flat": true,
+   "tone": 0
+  },
+  "shine": {
+   "color": "#ffffff",
+   "flat": true,
+   "tone": 3
+  },
+  "red": {
+   "color": "#a22633"
+  }
+ },
+ "parts": {
+  "body": {
+   "pivot": [
+    16,
+    25
+   ]
+  },
+  "head": {
+   "parent": "body",
+   "pivot": [
+    16,
+    18
+   ]
+  },
+  "armL": {
+   "parent": "body",
+   "pivot": [
+    10,
+    19
+   ]
+  },
+  "armR": {
+   "parent": "body",
+   "pivot": [
+    22,
+    19
+   ]
+  },
+  "shield": {
+   "parent": "armL"
+  },
+  "weapon": {
+   "parent": "armR",
+   "pivot": [
+    23,
+    25
+   ]
+  },
+  "legL": {
+   "pivot": [
+    13.5,
+    25
+   ]
+  },
+  "legR": {
+   "pivot": [
+    18.5,
+    25
+   ]
+  },
+  "fx": {}
+ },
+ "shapes": [
+  {
+   "m": "steel",
+   "rect": [
+    12,
+    24.5,
+    3.5,
+    4.5
+   ],
+   "part": "legL",
+   "form": "cyl"
+  },
+  {
+   "m": "steel",
+   "rect": [
+    16.5,
+    24.5,
+    3.5,
+    4.5
+   ],
+   "part": "legR",
+   "form": "cyl"
+  },
+  {
+   "m": "steel",
+   "rect": [
+    11.5,
+    28,
+    4.5,
+    3
+   ],
+   "r": 1,
+   "part": "legL",
+   "bias": -0.25
+  },
+  {
+   "m": "steel",
+   "rect": [
+    16,
+    28,
+    4.5,
+    3
+   ],
+   "r": 1,
+   "part": "legR",
+   "bias": -0.25
+  },
+  {
+   "m": "steel",
+   "rect": [
+    10.5,
+    17,
+    11,
+    8.5
+   ],
+   "r": 2,
+   "form": "cyl",
+   "part": "body"
+  },
+  {
+   "m": "tabard",
+   "path": "M12.5 17 L19.5 17 L19.5 26.5 L16 28 L12.5 26.5 Z",
+   "form": "cyl",
+   "part": "body"
+  },
+  {
+   "m": "gold",
+   "poly": [
+    [
+     16,
+     19
+    ],
+    [
+     17.6,
+     21
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     14.4,
+     21
+    ]
+   ],
+   "part": "body",
+   "tone": 2
+  },
+  {
+   "m": "leather",
+   "rect": [
+    10.5,
+    23.5,
+    11,
+    1.6
+   ],
+   "form": "cyl",
+   "part": "body",
+   "seam": false
+  },
+  {
+   "m": "gold",
+   "rect": [
+    15,
+    23.4,
+    2,
+    1.8
+   ],
+   "part": "body",
+   "tone": 3
+  },
+  {
+   "m": "steel",
+   "line": [
+    [
+     22,
+     19
+    ],
+    [
+     23,
+     23.5
+    ]
+   ],
+   "w": 3,
+   "part": "armR"
+  },
+  {
+   "m": "leather",
+   "circle": [
+    23,
+    25,
+    1.7
+   ],
+   "part": "armR"
+  },
+  {
+   "m": "steel",
+   "circle": [
+    22,
+    18.6,
+    2.9
+   ],
+   "part": "armR"
+  },
+  {
+   "m": "steel",
+   "rect": [
+    23,
+    9.5,
+    2,
+    13.5
+   ],
+   "form": "cyl",
+   "part": "weapon",
+   "z": 1
+  },
+  {
+   "m": "steel",
+   "poly": [
+    [
+     23,
+     9.5
+    ],
+    [
+     25,
+     9.5
+    ],
+    [
+     24,
+     7.5
+    ]
+   ],
+   "part": "weapon",
+   "z": 1
+  },
+  {
+   "m": "gold",
+   "rect": [
+    20.5,
+    22.8,
+    7,
+    1.8
+   ],
+   "r": 0.6,
+   "part": "weapon",
+   "z": 1
+  },
+  {
+   "m": "leather",
+   "rect": [
+    23.5,
+    24.5,
+    1,
+    2.5
+   ],
+   "part": "weapon",
+   "z": 1
+  },
+  {
+   "m": "skin",
+   "circle": [
+    16,
+    11.5,
+    6.8
+   ],
+   "part": "head",
+   "form": "soft",
+   "bias": 0.18
+  },
+  {
+   "m": "steel",
+   "path": "M8.6 13 C8.6 5.5 12 2.8 16 2.8 C20 2.8 23.4 5.5 23.4 13 L23.4 17 L21 17 L21 11 L11 11 L11 17 L8.6 17 Z",
+   "part": "head"
+  },
+  {
+   "m": "steel",
+   "rect": [
+    9,
+    9.4,
+    14,
+    1.8
+   ],
+   "part": "head",
+   "tone": 1,
+   "seam": false
+  },
+  {
+   "m": "plume",
+   "path": "M15 3.5 C16 0.5 21 -0.2 25 2.2 C27 3.6 27.5 6 26.5 8 C25.5 5.5 23 4.6 20.5 5 C18.5 5.3 16.5 4.8 15 3.5 Z",
+   "part": "head",
+   "z": -1
+  },
+  {
+   "m": "eye",
+   "rect": [
+    12.5,
+    12.5,
+    2,
+    2.6
+   ],
+   "part": "head"
+  },
+  {
+   "m": "eye",
+   "rect": [
+    17.5,
+    12.5,
+    2,
+    2.6
+   ],
+   "part": "head"
+  },
+  {
+   "m": "shine",
+   "rect": [
+    12.5,
+    12.5,
+    1,
+    1
+   ],
+   "part": "head"
+  },
+  {
+   "m": "shine",
+   "rect": [
+    17.5,
+    12.5,
+    1,
+    1
+   ],
+   "part": "head"
+  },
+  {
+   "m": "steel",
+   "line": [
+    [
+     10,
+     19
+    ],
+    [
+     9,
+     23.5
+    ]
+   ],
+   "w": 3,
+   "part": "armL"
+  },
+  {
+   "m": "steel",
+   "circle": [
+    10,
+    18.6,
+    2.9
+   ],
+   "part": "armL"
+  },
+  {
+   "m": "steel",
+   "circle": [
+    8,
+    23.5,
+    4.6
+   ],
+   "part": "shield",
+   "z": 1
+  },
+  {
+   "m": "red",
+   "circle": [
+    8,
+    23.5,
+    3.4
+   ],
+   "part": "shield",
+   "z": 1,
+   "seam": false,
+   "bias": 0.1
+  },
+  {
+   "m": "gold",
+   "circle": [
+    8,
+    23.5,
+    1.1
+   ],
+   "part": "shield",
+   "z": 1,
+   "tone": 2
+  },
+  {
+   "m": "shine",
+   "path": "M24 7 C31 10 32 19 28 27 C29 19 28 12 24 7 Z",
+   "part": "fx",
+   "z": 2,
+   "nooutline": true
+  }
+ ]
+}

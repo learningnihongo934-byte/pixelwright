@@ -1,0 +1,58 @@
+{
+ "name": "fx-fireball",
+ "size": 32,
+ "palette": "endesga-32",
+ "materials": {
+  "fire": {
+   "ramp": [
+    "#a22633",
+    "#be4a2f",
+    "#f77622",
+    "#feae34"
+   ]
+  },
+  "core": {
+   "color": "#fee761",
+   "flat": true,
+   "tone": 2
+  },
+  "hot": {
+   "color": "#ffffff",
+   "flat": true,
+   "tone": 3
+  }
+ },
+ "shapes": [
+  {
+   "m": "fire",
+   "path": "M3 5 C8 9 11 10 14 11 C13 8 14 6 16 5 C16 8 18 9 20 10 C25 9 29 13 28.5 19 C28 25 22 28.5 17 26.5 C13 25 11.5 21.5 12.5 18 C9 16 5 11 3 5 Z",
+   "blob": 0.9
+  },
+  {
+   "m": "fire",
+   "path": "M7 13 C10 15 12 16 13 17 C11 17 9 16 7 13 Z"
+  },
+  {
+   "m": "core",
+   "ellipse": [
+    21,
+    18.5,
+    5,
+    4.2
+   ],
+   "rot": 35
+  },
+  {
+   "m": "hot",
+   "ellipse": [
+    21.5,
+    18,
+    2.4,
+    2
+   ],
+   "rot": 35
+  }
+ ],
+ "outline": "dark",
+ "cleanup": false
+}

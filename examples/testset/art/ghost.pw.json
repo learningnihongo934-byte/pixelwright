@@ -1,0 +1,51 @@
+{
+ "name": "ghost",
+ "size": 32,
+ "rig": "blob",
+ "palette": "endesga-32",
+ "outline": "selective",
+ "materials": {
+  "ecto": {
+   "color": "#c0cbdc",
+   "bias": -0.04
+  },
+  "eye": {
+   "color": "#262b44",
+   "flat": true,
+   "tone": 0
+  }
+ },
+ "shapes": [
+  {
+   "m": "ecto",
+   "path": "M6 28 L6 15 C6 8 10 4 16 4 C22 4 26 8 26 15 L26 28 L23 25 L20.5 28.5 L18 25.5 L16 28.5 L14 25.5 L11.5 28.5 L9 25 Z"
+  },
+  {
+   "m": "eye",
+   "ellipse": [
+    12.5,
+    14,
+    1.8,
+    2.6
+   ]
+  },
+  {
+   "m": "eye",
+   "ellipse": [
+    19.5,
+    14,
+    1.8,
+    2.6
+   ]
+  },
+  {
+   "m": "eye",
+   "ellipse": [
+    16,
+    20,
+    1.6,
+    1.4
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "testset",
+  "description": "fantasy adventure rpg",
+  "palette": "endesga-32",
+  "size": 32,
+  "directions": 4,
+  "outline": "selective",
+  "light": [
+    -1,
+    -1
+  ],
+  "art": "art"
+}

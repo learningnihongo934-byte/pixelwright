@@ -1,0 +1,36 @@
+{
+ "name": "heart",
+ "size": 16,
+ "palette": "endesga-32",
+ "outline": "selective",
+ "materials": {
+  "red": {
+   "ramp": [
+    "#3e2731",
+    "#a22633",
+    "#e43b44",
+    "#f6757a"
+   ]
+  },
+  "shine": {
+   "color": "#ffffff",
+   "flat": true,
+   "tone": 3
+  }
+ },
+ "shapes": [
+  {
+   "m": "red",
+   "path": "M8 14 C5 11.5 1.5 9 1.5 5.5 C1.5 3.25 3.25 2 5 2 C6.5 2 7.5 3 8 4 C8.5 3 9.5 2 11 2 C12.75 2 14.5 3.25 14.5 5.5 C14.5 9 11 11.5 8 14 Z"
+  },
+  {
+   "m": "shine",
+   "rect": [
+    3.5,
+    4,
+    1,
+    1
+   ]
+  }
+ ]
+}

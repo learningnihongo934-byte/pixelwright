@@ -1,0 +1,6 @@
+{
+  "name": "pixelwright",
+  "description": "Pixelwright: pixel art drawn in passes, reviewed by eye, picked by you.",
+  "owner": { "name": "Virat Reddy Kaukuntla" },
+  "plugins": [{ "name": "pixelwright", "source": "./", "description": "Pass-based pixel art engine, review sheets, animation, auto-tiles, craft library and a hook that catches hand-made sprites." }]
+}

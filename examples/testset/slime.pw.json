@@ -1,0 +1,18 @@
+{
+ "name": "slime",
+ "size": 32,
+ "rig": "blob",
+ "palette": "endesga-32",
+ "outline": "selective",
+ "materials": {"goo":{"ramp":["#262b44","#124e89","#0099db","#2ce8f5"]},"eye":{"color":"#181425","flat":true,"tone":0},"shine":{"color":"#ffffff","flat":true,"tone":3},"core":{"color":"#feae34"}},
+ "shapes": [
+  {"m":"goo","path":"M3 29 C3 19 8 9 16 9 C24 9 29 19 29 29 Z"},
+  {"m":"eye","rect":[11,16,2.5,4]},
+  {"m":"eye","rect":[18.5,16,2.5,4]},
+  {"m":"shine","rect":[11,16,1,1]},
+  {"m":"shine","rect":[18.5,16,1,1]},
+  {"m":"shine","rect":[8,14,1,3],"nooutline":true},
+  {"m":"shine","rect":[9,12,1,1]},
+  {"m":"eye","rect":[15,21,2,1],"tone":0}
+ ]
+}

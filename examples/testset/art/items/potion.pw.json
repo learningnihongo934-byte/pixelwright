@@ -1,0 +1,98 @@
+{
+ "name": "potion",
+ "size": 16,
+ "palette": "endesga-32",
+ "outline": "selective",
+ "materials": {
+  "glass": {
+   "color": "#c0cbdc",
+   "bias": 0.15
+  },
+  "liquid": {
+   "ramp": [
+    "#3e2731",
+    "#a22633",
+    "#e43b44",
+    "#f6757a"
+   ]
+  },
+  "cork": {
+   "color": "#b86f50"
+  },
+  "shine": {
+   "color": "#ffffff",
+   "flat": true,
+   "tone": 3
+  }
+ },
+ "shapes": [
+  {
+   "m": "glass",
+   "rect": [
+    6.5,
+    3,
+    3,
+    3.5
+   ],
+   "r": 0.5,
+   "form": "cyl"
+  },
+  {
+   "m": "cork",
+   "rect": [
+    6.25,
+    1.5,
+    3.5,
+    2
+   ],
+   "r": 0.5,
+   "form": "cyl"
+  },
+  {
+   "m": "glass",
+   "circle": [
+    8,
+    10,
+    4.6
+   ]
+  },
+  {
+   "m": "liquid",
+   "circle": [
+    8,
+    10.25,
+    4
+   ],
+   "only": true
+  },
+  {
+   "m": "glass",
+   "rect": [
+    3,
+    5.5,
+    10,
+    3
+   ],
+   "only": true,
+   "bias": 0.1
+  },
+  {
+   "m": "shine",
+   "rect": [
+    5,
+    8,
+    0.5,
+    2
+   ]
+  },
+  {
+   "m": "shine",
+   "rect": [
+    5.5,
+    7,
+    0.5,
+    0.5
+   ]
+  }
+ ]
+}

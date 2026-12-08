@@ -1,0 +1,57 @@
+{
+ "name": "coin",
+ "size": 16,
+ "palette": "endesga-32",
+ "outline": "selective",
+ "materials": {
+  "gold": {
+   "color": "#feae34",
+   "bias": 0.05
+  },
+  "mark": {
+   "color": "#feae34"
+  }
+ },
+ "shapes": [
+  {
+   "m": "gold",
+   "circle": [
+    8,
+    8,
+    6.2
+   ]
+  },
+  {
+   "m": "gold",
+   "circle": [
+    8,
+    8,
+    4.1
+   ],
+   "form": "flat",
+   "tone": 1,
+   "seam": false
+  },
+  {
+   "m": "gold",
+   "circle": [
+    8,
+    8,
+    3.2
+   ],
+   "form": "flat",
+   "tone": 2,
+   "seam": false
+  },
+  {
+   "m": "gold",
+   "rect": [
+    7,
+    5,
+    2,
+    6
+   ],
+   "tone": 3
+  }
+ ]
+}
