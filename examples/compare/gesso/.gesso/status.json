@@ -110,23 +110,27 @@
     },
     "pw-knight.png": {
       "kind": "pixel",
-      "hash": "4b2558e8a27c4ec8",
-      "score": 92,
+      "hash": "e7e0a82f8ffcba18",
+      "score": 90,
       "pass": true,
       "issues": [
         {
           "id": "too-many-colors",
           "severity": "warn",
-          "penalty": 8,
-          "msg": "A sprite uses 20 colours; this bible allows 16. Fewer, deliberate shades read cleaner."
+          "penalty": 10,
+          "msg": "A sprite uses 21 colours; this bible allows 16. Fewer, deliberate shades read cleaner."
         }
       ],
       "sheet": ".gesso/sheets/pw-knight.png",
-      "checkedAt": 1796695929972,
+      "checkedAt": 1796696511772,
       "history": [
         {
           "at": 1796695929972,
           "score": 92
+        },
+        {
+          "at": 1796696511772,
+          "score": 90
         }
       ]
     },

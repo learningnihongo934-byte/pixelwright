@@ -36,6 +36,10 @@
   },
   "red": {
    "color": "#a22633"
+  },
+  "blush": {
+   "color": "#f6757a",
+   "flat": true
   }
  },
  "parts": {
@@ -325,28 +329,28 @@
   {
    "m": "eye",
    "rect": [
-    12.5,
-    12.5,
+    13,
+    12,
     2,
-    2.6
+    3
    ],
    "part": "head"
   },
   {
    "m": "eye",
    "rect": [
-    17.5,
-    12.5,
+    17,
+    12,
     2,
-    2.6
+    3
    ],
    "part": "head"
   },
   {
    "m": "shine",
    "rect": [
-    12.5,
-    12.5,
+    13,
+    13,
     1,
     1
    ],
@@ -355,12 +359,49 @@
   {
    "m": "shine",
    "rect": [
-    17.5,
-    12.5,
+    17,
+    13,
     1,
     1
    ],
    "part": "head"
+  },
+  {
+   "m": "leather",
+   "rect": [
+    15,
+    16,
+    2,
+    1
+   ],
+   "part": "head",
+   "tone": 2,
+   "seam": false,
+   "cast": false
+  },
+  {
+   "m": "blush",
+   "rect": [
+    12,
+    15,
+    1,
+    1
+   ],
+   "part": "head",
+   "seam": false,
+   "cast": false
+  },
+  {
+   "m": "blush",
+   "rect": [
+    19,
+    15,
+    1,
+    1
+   ],
+   "part": "head",
+   "seam": false,
+   "cast": false
   },
   {
    "m": "steel",
@@ -425,6 +466,17 @@
    "part": "fx",
    "z": 2,
    "nooutline": true
+  }
+ ],
+ "focus": [
+  {
+   "label": "face",
+   "rect": [
+    10,
+    10,
+    12,
+    9
+   ]
   }
  ]
 }

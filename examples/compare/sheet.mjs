@@ -3,7 +3,7 @@ import { Canvas } from '../../lib/canvas.mjs';
 import { readImage, writeImage } from '../../lib/png.mjs';
 const dir = new URL('.', import.meta.url).pathname;
 const cols = [['PIXETER ONLY', 'pixeter'], ['PIXETER + GESSO FIX', 'gesso'], ['PIXELWRIGHT', 'pixelwright']];
-const rows = [['KNIGHT 32PX', 'knight', [46, 74, 92]], ['SLIME 32PX', 'slime', [65, 64, 100]], ['SWORD 16PX', 'sword', [82, 70, 100]]];
+const rows = [['KNIGHT 32PX', 'knight', [46, 74, 90]], ['SLIME 32PX', 'slime', [65, 64, 100]], ['SWORD 16PX', 'sword', [82, 70, 100]]];
 const CELL = 224, PAD = 24, LEFT = 150, TOP = 70, W = LEFT + cols.length * (CELL + PAD) + PAD, H = TOP + rows.length * (CELL + 54) + 30;
 const c = new Canvas(W, H, '#f4f1ea');
 c.text(PAD, 18, 'SAME SPRITES THREE WAYS - GESSO SCORE OUT OF 100', '#222222', 3);
