@@ -1,0 +1,166 @@
+{
+  "assets": {
+    "knight.png": {
+      "kind": "pixel",
+      "hash": "81fd74d3034f988f",
+      "score": 74,
+      "pass": false,
+      "issues": [
+        {
+          "id": "too-many-colors",
+          "severity": "warn",
+          "penalty": 10,
+          "msg": "A sprite uses 21 colours; this bible allows 16. Fewer, deliberate shades read cleaner."
+        },
+        {
+          "id": "patchy-colour",
+          "severity": "warn",
+          "penalty": 16,
+          "msg": "6% of neighbouring pixels change colour without changing value. Keep each material on one ramp."
+        }
+      ],
+      "sheet": ".gesso/sheets/knight.png",
+      "checkedAt": 1796695923279,
+      "history": [
+        {
+          "at": 1796695919047,
+          "score": 46
+        },
+        {
+          "at": 1796695923081,
+          "score": 74
+        },
+        {
+          "at": 1796695923279,
+          "score": 74
+        }
+      ]
+    },
+    "slime.png": {
+      "kind": "pixel",
+      "hash": "7d2359d706876628",
+      "score": 64,
+      "pass": false,
+      "issues": [
+        {
+          "id": "muddy-values",
+          "severity": "error",
+          "penalty": 18,
+          "msg": "Value range is 0.20 (needs 0.35). Lights and darks are too close, so shapes read muddy."
+        },
+        {
+          "id": "no-outline",
+          "severity": "error",
+          "penalty": 18,
+          "msg": "Only 47% of the edge is darker than the fill. This bible wants a selective outline so shapes read on any background."
+        }
+      ],
+      "sheet": ".gesso/sheets/slime.png",
+      "checkedAt": 1796695923313,
+      "history": [
+        {
+          "at": 1796695919078,
+          "score": 65
+        },
+        {
+          "at": 1796695923159,
+          "score": 64
+        },
+        {
+          "at": 1796695923313,
+          "score": 64
+        }
+      ]
+    },
+    "sword.png": {
+      "kind": "pixel",
+      "hash": "954b168ffa34703d",
+      "score": 70,
+      "pass": false,
+      "issues": [
+        {
+          "id": "noise",
+          "severity": "warn",
+          "penalty": 12,
+          "msg": "4 lone pixels (5%) make the sprite noisy. Keep single pixels for deliberate highlights only."
+        },
+        {
+          "id": "no-light",
+          "severity": "error",
+          "penalty": 18,
+          "msg": "1 material has no readable light direction. The bible lights from top-left."
+        }
+      ],
+      "sheet": ".gesso/sheets/sword.png",
+      "checkedAt": 1796695923328,
+      "history": [
+        {
+          "at": 1796695919094,
+          "score": 82
+        },
+        {
+          "at": 1796695923212,
+          "score": 70
+        },
+        {
+          "at": 1796695923328,
+          "score": 70
+        }
+      ]
+    },
+    "pw-knight.png": {
+      "kind": "pixel",
+      "hash": "4b2558e8a27c4ec8",
+      "score": 92,
+      "pass": true,
+      "issues": [
+        {
+          "id": "too-many-colors",
+          "severity": "warn",
+          "penalty": 8,
+          "msg": "A sprite uses 20 colours; this bible allows 16. Fewer, deliberate shades read cleaner."
+        }
+      ],
+      "sheet": ".gesso/sheets/pw-knight.png",
+      "checkedAt": 1796695929972,
+      "history": [
+        {
+          "at": 1796695929972,
+          "score": 92
+        }
+      ]
+    },
+    "pw-slime.png": {
+      "kind": "pixel",
+      "hash": "2de44ce0ce08cb1e",
+      "score": 100,
+      "pass": true,
+      "issues": [],
+      "sheet": ".gesso/sheets/pw-slime.png",
+      "checkedAt": 1796695930006,
+      "history": [
+        {
+          "at": 1796695930006,
+          "score": 100
+        }
+      ]
+    },
+    "pw-sword.png": {
+      "kind": "pixel",
+      "hash": "9cee9e80d9fb18b0",
+      "score": 100,
+      "pass": true,
+      "issues": [],
+      "sheet": ".gesso/sheets/pw-sword.png",
+      "checkedAt": 1796695930020,
+      "history": [
+        {
+          "at": 1796695930020,
+          "score": 100
+        }
+      ]
+    }
+  },
+  "shots": {},
+  "ui": null
+}
