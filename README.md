@@ -23,7 +23,7 @@ After each render, Claude gets a review sheet: a zoom with a coordinate grid, al
 
 | Part | What it does |
 | --- | --- |
-| Engine (`lib/engine.mjs`, `raster.mjs`, `ramps.mjs`, `texture.mjs`) | Spec to sprite in four passes. 12 seamless textures (grass, dirt, cobble, stone, bricks, planks, wood, leaves, scales, water, sand, speckle). |
+| Engine (`lib/engine.mjs`, `raster.mjs`, `ramps.mjs`, `texture.mjs`) | Spec to sprite in four passes. 12 textures that wrap at the tile size (grass, dirt, cobble, stone, bricks, planks, wood, leaves, scales, water, sand, speckle). |
 | Review sheets (`lib/view.mjs`) | What Claude looks at after every pass. |
 | Critic (`lib/critic.mjs`) | Gesso's pixel linter plus checks for 16/32px: canvas use, doubled outline corners, banding. |
 | Recipes (`lib/recipes.mjs`) | Starting specs: humanoid (front, back, side; hair styles; sword or staff; skeleton), 16px hero, slime, bat, four-legged beast, ghost, 12 items, 4 effects, UI button/panel/bar. |
