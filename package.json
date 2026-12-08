@@ -1,1 +1,1 @@
-{ "name": "pixelwright", "version": "0.1.0", "private": true, "type": "module", "bin": { "pixelwright": "bin/pixelwright.mjs" }, "license": "MIT" }
+{ "name": "pixelwright", "version": "0.2.0", "private": true, "type": "module", "bin": { "pixelwright": "bin/pixelwright.mjs" }, "license": "MIT" }

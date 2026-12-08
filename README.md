@@ -17,14 +17,14 @@ Claude doesn't place pixels in a script. It writes a **spec**: shapes (circles, 
 3. **Light**: per-pixel normals (exact for round shapes, a domed height field for free shapes), one light, cast shadows from parts above, seams between touching parts, textures
 4. **Finish**: selective outline (darkest tone of each material, lighter on the lit side), clean-up of lone pixels, then Claude's hand-placed tones and pixels
 
-After each render, Claude gets a review sheet: a zoom with a coordinate grid, all four passes, a values view, problem pixels, the silhouette, the sprite at 1x/2x/4x on three backgrounds, and references beside it. A critic built on Gesso's linter scores it. Claude fixes one layer per pass (silhouette, proportion, light, details) for up to six passes, then draws two or three finalists for you to pick from.
+After each render, Claude gets a review sheet: a zoom with a coordinate grid, all four passes, a values view, problem pixels, the silhouette, the sprite at 1x/2x/4x on three backgrounds, and references beside it. A second image zooms in close on the face, hands, weapon, flagged pixels and whatever just changed (with exact coordinates), shows before / now / changed pixels against the last pass, and puts the sprite on the project's own terrain beside its other sprites at 3x. A critic built on Gesso's linter scores it. Claude fixes one layer per pass (silhouette, proportion, light, details) for up to six passes, then draws two or three finalists for you to pick from.
 
 ## What's in it
 
 | Part | What it does |
 | --- | --- |
 | Engine (`lib/engine.mjs`, `raster.mjs`, `ramps.mjs`, `texture.mjs`) | Spec to sprite in four passes. 12 textures that wrap at the tile size (grass, dirt, cobble, stone, bricks, planks, wood, leaves, scales, water, sand, speckle). |
-| Review sheets (`lib/view.mjs`) | What Claude looks at after every pass. |
+| Review sheets (`lib/view.mjs`, `lib/look.mjs`) | What Claude looks at after every pass: the main sheet, plus close-ups, the change since the last pass, and an in-game scene. |
 | Critic (`lib/critic.mjs`) | Gesso's pixel linter plus checks for 16/32px: canvas use, doubled outline corners, banding. |
 | Recipes (`lib/recipes.mjs`) | Starting specs: humanoid (front, back, side; hair styles; sword or staff; skeleton), 16px hero, slime, bat, four-legged beast, ghost, 12 items, 4 effects, UI button/panel/bar. |
 | Animation (`lib/anim.mjs`) | Idle, walk, attack, hurt and death from part poses (biped, flyer, quadruped, blob rigs), re-lit every frame, with onion skins. Sheet + JSON. |

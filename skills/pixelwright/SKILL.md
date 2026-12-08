@@ -5,7 +5,7 @@ description: How Claude draws pixel art (sprites, characters, monsters, items, e
 
 # Pixelwright
 
-You draw pixel art by describing it as a **spec** (vector shapes + materials) and rendering it with `pw_draw`. The engine does the mechanical part perfectly (clean raster, hue-shifted ramps, form lighting, cast shadows, selective outline); you do the art direction: silhouette, proportion, design, and the final hand-placed pixels. You see every pass on a review sheet. Never write PNG sprites pixel by pixel in a script.
+You draw pixel art by describing it as a **spec** (vector shapes + materials) and rendering it with `pw_draw`. The engine does the mechanical part perfectly (clean raster, hue-shifted ramps, form lighting, cast shadows, selective outline); you do the art direction: silhouette, proportion, design, and the final hand-placed pixels. You see every pass on two images: the review sheet, and a *look closer* image with close-ups of the face, hands/held items, flagged pixels and changed pixels (absolute coordinates on every cell), before / now / changes against your last pass, and the sprite in a game scene on the project's terrain beside its other sprites. Read the close-ups before judging faces and hands, check the change count matches what you meant to change, and judge the final look in the game scene, not the zoom. Add `"focus": [{"label": "belt", "at": [16, 24]}]` (or `part`, or `rect`) to a spec to zoom somewhere else. Never write PNG sprites pixel by pixel in a script.
 
 ## Workflow (every sprite)
 

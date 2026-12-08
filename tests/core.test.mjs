@@ -86,3 +86,20 @@ test('hook flags hand-made sprites in a game project, not Pixelwright ones', () 
   r = spawnSync('node', [BIN, 'hook'], { input: JSON.stringify({ cwd: dir }) });
   assert.equal(r.status, 0, 'flags each file once');
 });
+
+test('look sheet: close-ups find face and held items, diff counts changes, scene renders', async () => {
+  const fs = await import('node:fs'); const os = await import('node:os'); const path = await import('node:path');
+  const { render } = await import('../lib/engine.mjs');
+  const { lookSheet, diff } = await import('../lib/look.mjs');
+  const spec = JSON.parse(fs.readFileSync(new URL('../examples/testset/hero-a.pw.json', import.meta.url), 'utf8'));
+  const r = render(spec, { palette: 'endesga-32', hideParts: ['fx'] });
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pw-look-'));
+  const a = lookSheet({ image: r.image, root, name: 'k', pixelPart: r.pixelPart, pixelMat: r.pixelMat, spec });
+  assert.ok(a.notes.some((n) => n.startsWith('face')) && a.notes.some((n) => n.startsWith('shield')), a.notes.join('|'));
+  assert.equal(a.pass, 1);
+  const b2 = { ...r.image, data: Uint8Array.from(r.image.data) }; b2.data[(17 * 32 + 15) * 4] ^= 0xff;
+  assert.equal(diff(r.image, b2).recoloured.length, 1);
+  const b = lookSheet({ image: b2, root, name: 'k', spec });
+  assert.equal(b.pass, 2);
+  assert.ok(b.notes.some((n) => /1 px changed/.test(n)));
+});

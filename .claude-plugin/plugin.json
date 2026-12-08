@@ -1,6 +1,6 @@
 {
   "name": "pixelwright",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pixelwright: Claude draws pixel art in passes (silhouette, colour, light, finish) from vector specs, sees every pass on a gridded review sheet, animates sprites, builds auto-tiling terrain, and learns from the sprites you pick.",
   "author": { "name": "Virat Reddy Kaukuntla" },
   "license": "MIT",

@@ -49,7 +49,8 @@
 
   <h2>Why it exists</h2>
   <p>Ask a language model for a sprite and it writes a script that places pixels one by one. It can't see what it's drawing, so you get lumpy silhouettes, flat colour, muddy shading and stray pixels.</p>
-  <p>Pixelwright splits the job the way an artist does. Claude describes the sprite as shapes and materials. The engine handles the mechanical part: clean rasterising, hue-shifted colour ramps from the palette, form lighting from one light, cast shadows and selective outlines. After every pass Claude gets a review sheet: a zoomed grid with coordinates, the passes, values, problem pixels, and the sprite at 1x, 2x and 4x on three backgrounds. Then it fixes one thing and renders again.</p>
+  <p>Pixelwright splits the job the way an artist does. Claude describes the sprite as shapes and materials. The engine handles the mechanical part: clean rasterising, hue-shifted colour ramps from the palette, form lighting from one light, cast shadows and selective outlines. After every pass Claude gets a review sheet: a zoomed grid with coordinates, the passes, values, problem pixels, and the sprite at 1x, 2x and 4x on three backgrounds. A second image zooms in close on the face, the hands and anything flagged, shows exactly which pixels changed since the last pass, and stands the sprite on the project's own ground next to its other sprites. Then it fixes one thing and renders again.</p>
+  <figure><img class="px" src="img/look.png" style="max-width:100%;height:auto" alt="Close-ups of the knight's face, sword and shield on a pixel grid, a before and after comparison, and the knight standing on grass beside the ranger and mage"></figure>
 
   <h2>Four passes</h2>
   <div class="passes">
